@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCIO & UCL HUB | Ultimate Career Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900;1,800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ANIMAÇÃO DE FUNDAÇÃO DE CLUBE (FOGOS DE ARTIFÍCIO NO ESTÁDIO) -->
+    <div id="fireworksCelebration" class="fireworks-overlay hidden">
+        <div class="fireworks-stadium-lights"></div>
+        <div class="firework-burst burst-1"></div>
+        <div class="firework-burst burst-2"></div>
+        <div class="firework-burst burst-3"></div>
+        <div class="celebration-card">
+            <div class="celebration-badge"><i class="fa-solid fa-trophy"></i></div>
+            <h2 id="celebrationTeamTitle">NOVO CLUBE FUNDADO!</h2>
+            <p id="celebrationTeamSub">Integrado com sucesso às Noites Europeias</p>
+        </div>
+    </div>
+
+    <!-- INTRO CINEMATOGRÁFICA DO ESTÁDIO -->
+    <div id="stadiumIntro" class="stadium-intro">
+        <div class="stadium-lights"></div>
+        <div class="pitch-lines"></div>
+        <div class="flying-ball-container">
+            <i class="fa-solid fa-futbol flying-ball"></i>
+            <div class="ball-trail"></div>
+        </div>
+        <div class="intro-branding">
+            <span class="ucl-stars">★ ★ ★</span>
+            <h1>CALCIO <span>ELITE</span> HUB</h1>
+            <p>ULTIMATE CAREER & MATCH ENGINE</p>
+        </div>
+    </div>
+
+    <!-- MODAL CUSTOMIZADO TEMÁTICO DE CONFIRMAÇÃO -->
+    <div id="customAlertModal" class="modal-overlay hidden" style="z-index: 9999;">
+        <div class="modal-card alert-card">
+            <div class="modal-header">
+                <div>
+                    <h3 id="alertTitle"><i class="fa-solid fa-triangle-exclamation"></i> Confirmação Tática</h3>
+                </div>
+            </div>
+            <div class="modal-body">
+                <p id="alertMessage" class="alert-msg-text">Deseja realmente executar esta ação?</p>
+            </div>
+            <div class="modal-footer alert-footer">
+                <button id="alertCancelBtn" class="action-btn-gray">Cancelar</button>
+                <button id="alertConfirmBtn" class="action-btn-gold">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE FICHA DE CONTRATAÇÃO DO JOGADOR -->
+    <div id="playerModal" class="modal-overlay hidden" style="z-index: 1000;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalPlayerName">Nome do Atleta</h3>
+                    <span id="modalPlayerRole" class="role-badge">POSIÇÃO</span>
+                </div>
+                <button class="modal-close-btn" id="closePlayerModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="player-stats-grid">
+                    <div class="p-stat-box"><span>Overall</span><strong id="modalPlayerOverall">85</strong></div>
+                    <div class="p-stat-box"><span>Idade</span><strong id="modalPlayerAge">24</strong></div>
+                    <div class="p-stat-box"><span>Valor de Mercado</span><strong id="modalPlayerVal">€ 45.000.000</strong></div>
+                </div>
+
+                <div class="player-career-section">
+                    <h4><i class="fa-solid fa-timeline"></i> Histórico de Clubes & Desempenho</h4>
+                    <div class="career-stats-row">
+                        <div><strong>Temporada:</strong> <span id="modalSeason">2026/2027</span></div>
+                        <div><strong>Gols:</strong> <span id="modalGoals">18</span></div>
+                        <div><strong>Assistências:</strong> <span id="modalAssists">12</span></div>
+                        <div><strong>Títulos:</strong> <span id="modalTrophies">3x Serie A</span></div>
+                    </div>
+                    <div class="club-history-box" id="modalClubHistory">
+                        <span>Ex-Clubes: Juventus, AC Milan, Atalanta</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button id="editPlayerBtn" class="action-btn-blue"><i class="fa-solid fa-pen"></i> Editar Atleta</button>
+                <button id="deletePlayerBtn" class="action-btn-red"><i class="fa-solid fa-trash"></i> Dispensar Atleta</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TEMÁTICO DE EDIÇÃO COMPLETA DE ATLETA -->
+    <div id="editPlayerModal" class="modal-overlay hidden" style="z-index: 2000;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h3><i class="fa-solid fa-pen-to-square"></i> Editar Dados do Atleta</h3>
+                    <span class="role-badge">PAINEL DE ATUALIZAÇÃO</span>
+                </div>
+                <button class="modal-close-btn" id="closeEditPlayerModal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="editPlayerForm">
+                <div class="modal-body">
+                    <div class="input-box" style="margin-bottom: 12px;">
+                        <label>Nome Completo</label>
+                        <input type="text" id="editPlayerName" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                    </div>
+                    <div class="dual-inputs" style="display: flex; gap: 10px; margin-bottom: 12px;">
+                        <div class="input-box" style="flex: 1;">
+                            <label>Posição</label>
+                            <select id="editPlayerPos" style="width: 100%; padding: 10px; border-radius: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                                <option value="ATA">ATA</option>
+                                <option value="MEI">MEI</option>
+                                <option value="ZAG">ZAG</option>
+                                <option value="GOL">GOL</option>
+                            </select>
+                        </div>
+                        <div class="input-box" style="flex: 1;">
+                            <label>Overall (1-99)</label>
+                            <input type="number" id="editPlayerOverall" min="1" max="99" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                        </div>
+                    </div>
+                    <div class="dual-inputs" style="display: flex; gap: 10px; margin-bottom: 12px;">
+                        <div class="input-box" style="flex: 1;">
+                            <label>Idade</label>
+                            <input type="number" id="editPlayerAge" min="15" max="45" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                        </div>
+                        <div class="input-box" style="flex: 1;">
+                            <label>Valor de Mercado (€)</label>
+                            <input type="number" id="editPlayerVal" step="1000000" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label>Histórico / Ex-Clubes</label>
+                        <input type="text" id="editPlayerHistory" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="action-btn-gold" style="width: 100%;">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- HUD PRINCIPAL -->
+    <div class="broadcast-wrapper">
+        
+        <header class="top-broadcast-bar">
+            <div class="league-badge">
+                <i class="fa-solid fa-trophy"></i>
+                <div>
+                    <strong>EUROPEAN NIGHTS</strong>
+                    <span>ULTIMATE CAREER EDITION</span>
+                </div>
+            </div>
+
+            <div class="header-right-controls">
+                <div class="settings-toggle-group">
+                    <label class="setting-pill">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <i class="fa-solid fa-volume-high"></i> Som & Torcida
+                    </label>
+                    <label class="setting-pill">
+                        <input type="checkbox" id="animToggle" checked>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Animações
+                    </label>
+                </div>
+
+                <div class="live-clock-box">
+                    <span class="pulse-dot"></span>
+                    <span>ENGINE ACTIVE</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="stadium-stage">
+            
+            <!-- ABA 1: MATCHDAY -->
+            <section id="simulator-tab" class="tab-content active">
+                <div class="fifa-selector-arena">
+                    
+                    <!-- MANDANTE -->
+                    <div class="team-carousel-card">
+                        <span class="side-tag">MANDANTE</span>
+                        <div class="team-select-wrapper">
+                            <select id="homeTeamDirectSelect" class="tactical-select">
+                                <option value="">Selecione o Mandante...</option>
+                            </select>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="arrow-btn" id="prevHomeBtn"><i class="fa-solid fa-chevron-left"></i></button>
+                            <div class="crest-showcase" id="homeShowcase">
+                                <div class="dynamic-crest" id="homeCrest">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span id="homeShortName">JUV</span>
+                                </div>
+                                <div class="origin-pill" id="homeOrigin">
+                                    <i class="fa-solid fa-location-dot"></i> <span>Itália</span>
+                                </div>
+                            </div>
+                            <button class="arrow-btn" id="nextHomeBtn"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <h2 class="team-display-name" id="homeTeamName">Carregando...</h2>
+                        <div class="tactical-bars">
+                            <div class="stat-row">
+                                <span>ATA</span>
+                                <div class="bar-track"><div class="bar-fill atk" id="homeAtkBar" style="width: 85%"></div></div>
+                                <strong id="homeAtkVal">85</strong>
+                            </div>
+                            <div class="stat-row">
+                                <span>DEF</span>
+                                <div class="bar-track"><div class="bar-fill def" id="homeDefBar" style="width: 88%"></div></div>
+                                <strong id="homeDefVal">88</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CENTRO DE CONTROLE -->
+                    <div class="match-center-hub">
+                        <div class="ucl-emblem-vs">VS</div>
+                        <div class="sim-mode-toggle">
+                            <label class="mode-option">
+                                <input type="radio" name="simMode" value="procedural" checked>
+                                <span><i class="fa-solid fa-stopwatch"></i> Ao Vivo (90' + VAR + Subs)</span>
+                            </label>
+                            <label class="mode-option">
+                                <input type="radio" name="simMode" value="instant">
+                                <span><i class="fa-solid fa-bolt"></i> Resultado Instantâneo</span>
+                            </label>
+                        </div>
+
+                        <!-- SELETOR DE VELOCIDADE DA PARTIDA -->
+                        <div class="speed-selector-box" style="margin: 8px 0; display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+                            <span style="font-family: 'Rajdhani', sans-serif; font-size: 13px; color: #94a3b8; font-weight: 700;"><i class="fa-solid fa-gauge-high"></i> VELOCIDADE:</span>
+                            <div style="display: flex; gap: 6px;">
+                                <label style="cursor: pointer; font-size: 12px; font-weight: 700; padding: 3px 8px; background: rgba(255,255,255,0.06); border-radius: 4px;"><input type="radio" name="simSpeed" value="0.5"> 0.5x</label>
+                                <label style="cursor: pointer; font-size: 12px; font-weight: 700; padding: 3px 8px; background: rgba(212,175,55,0.2); border-radius: 4px; color: #d4af37;"><input type="radio" name="simSpeed" value="1.0" checked> 1.0x</label>
+                                <label style="cursor: pointer; font-size: 12px; font-weight: 700; padding: 3px 8px; background: rgba(255,255,255,0.06); border-radius: 4px;"><input type="radio" name="simSpeed" value="2.0"> 2.0x</label>
+                                <label style="cursor: pointer; font-size: 12px; font-weight: 700; padding: 3px 8px; background: rgba(255,255,255,0.06); border-radius: 4px;"><input type="radio" name="simSpeed" value="3.0"> 3.0x</label>
+                            </div>
+                        </div>
+
+                        <div class="extra-time-check" style="display: flex; flex-direction: column; gap: 4px; text-align: left;">
+                            <label><input type="checkbox" id="allowExtraTime" checked> Prorrogação e Pênaltis no empate</label>
+                            <label><input type="checkbox" id="autoHalftimeToggle"> Avançar Intervalo Automaticamente</label>
+                        </div>
+                        <button id="simulateBtn" class="kickoff-btn">
+                            <i class="fa-solid fa-whistle"></i> DAR O PONTAPÉ INICIAL
+                        </button>
+                    </div>
+
+                    <!-- VISITANTE -->
+                    <div class="team-carousel-card">
+                        <span class="side-tag away">VISITANTE</span>
+                        <div class="team-select-wrapper">
+                            <select id="awayTeamDirectSelect" class="tactical-select">
+                                <option value="">Selecione o Visitante...</option>
+                            </select>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="arrow-btn" id="prevAwayBtn"><i class="fa-solid fa-chevron-left"></i></button>
+                            <div class="crest-showcase" id="awayShowcase">
+                                <div class="dynamic-crest away-style" id="awayCrest">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                    <span id="awayShortName">MIL</span>
+                                </div>
+                                <div class="origin-pill" id="awayOrigin">
+                                    <i class="fa-solid fa-location-dot"></i> <span>Itália</span>
+                                </div>
+                            </div>
+                            <button class="arrow-btn" id="nextAwayBtn"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <h2 class="team-display-name" id="awayTeamName">Carregando...</h2>
+                        <div class="tactical-bars">
+                            <div class="stat-row">
+                                <span>ATA</span>
+                                <div class="bar-track"><div class="bar-fill atk" id="awayAtkBar" style="width: 84%"></div></div>
+                                <strong id="awayAtkVal">84</strong>
+                            </div>
+                            <div class="stat-row">
+                                <span>DEF</span>
+                                <div class="bar-track"><div class="bar-fill def" id="awayDefBar" style="width: 82%"></div></div>
+                                <strong id="awayDefVal">82</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- PLACAR DE TRANSMISSÃO -->
+                <div id="matchResultContainer" class="tv-scoreboard-wrapper hidden">
+                    <div class="tv-score-bug">
+                        <div class="bug-team home">
+                            <span id="resHomeName">JUV</span>
+                            <strong id="resHomeGoals">0</strong>
+                        </div>
+                        <div class="bug-timer">
+                            <span id="matchPhaseBadge">1º TEMPO</span>
+                            <strong id="matchMinuteDisplay">00'</strong>
+                        </div>
+                        <div class="bug-team away">
+                            <strong id="resAwayGoals">0</strong>
+                            <span id="resAwayName">MIL</span>
+                        </div>
+                    </div>
+
+                    <!-- BANNER DE ALERTA DE EVENTO CRÍTICO (GOL, VAR, INTERVALO, PÊNALTI) -->
+                    <div id="matchEventBanner" class="match-alert-banner hidden">
+                        <span id="matchBannerText">ALERTA DE TRANSMISSÃO</span>
+                    </div>
+
+                    <!-- BOTÃO DE CONTINUAR SEGUNDO TEMPO / PRORROGAÇÃO NO INTERVALO -->
+                    <div id="halftimeControlBar" class="halftime-bar hidden">
+                        <button id="resumeMatchBtn" class="kickoff-btn" style="background: linear-gradient(135deg, #10b981, #059669); padding: 12px 28px;">
+                            <i class="fa-solid fa-play"></i> INICIAR PRÓXIMO TEMPO
+                        </button>
+                    </div>
+
+                    <div class="live-stats-strip">
+                        <div><span>xG:</span> <strong id="resHomeXg">0.00</strong></div>
+                        <div><span>Escanteios:</span> <strong id="statCorners">0 - 0</strong></div>
+                        <div><span>Faltas:</span> <strong id="statFouls">0 - 0</strong></div>
+                        <div><span>Cartões:</span> <strong id="statCards">0 - 0</strong></div>
+                        <div><span>Subst.:</span> <strong id="statSubs">0 - 0</strong></div>
+                        <div><span>xG:</span> <strong id="resAwayXg">0.00</strong></div>
+                    </div>
+
+                    <div class="match-feed-panel">
+                        <div class="feed-header">
+                            <h4><i class="fa-solid fa-satellite-dish"></i> Transmissão Lance a Lance</h4>
+                            <button id="skipSimBtn" class="skip-btn hidden">Pular para o Fim <i class="fa-solid fa-forward"></i></button>
+                        </div>
+                        <ul id="eventsList" class="broadcast-feed-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA 2: PLANTÉIS & MERCADO -->
+            <section id="squads-tab" class="tab-content">
+                <div class="glass-panel">
+                    <div class="panel-header-flex">
+                        <div>
+                            <h2><i class="fa-solid fa-shirt"></i> Departamento de Scouting & Mercado</h2>
+                            <p>Inspecione o elenco, adicione novos atletas ou clique em um jogador para gerenciar.</p>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <select id="squadTeamSelect" class="tactical-select">
+                                <option value="">Selecione um Clube...</option>
+                            </select>
+                            <button id="openAddPlayerModalBtn" class="action-btn-gold" style="padding: 10px 16px; white-space: nowrap;"><i class="fa-solid fa-user-plus"></i> Contratar Atleta</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="broadcast-table">
+                            <thead>
+                                <tr>
+                                    <th>Atleta</th>
+                                    <th>Posição</th>
+                                    <th>Overall</th>
+                                    <th>Valor de Mercado</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="squadTableBody">
+                                <tr><td colspan="5" class="empty-msg">Escolha um clube acima para inspecionar o elenco.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODAL PARA ADICIONAR NOVO ATLETA -->
+            <div id="addPlayerModal" class="modal-overlay hidden" style="z-index: 1000;">
+                <div class="modal-card">
+                    <div class="modal-header">
+                        <div>
+                            <h3><i class="fa-solid fa-user-plus"></i> Contratar Novo Atleta</h3>
+                            <span class="role-badge">DIRETO NO ELENCO</span>
+                        </div>
+                        <button class="modal-close-btn" id="closeAddPlayerModal"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <form id="addNewPlayerForm">
+                        <div class="modal-body">
+                            <div class="input-box" style="margin-bottom: 12px;">
+                                <label>Nome do Atleta</label>
+                                <input type="text" id="newPlayerName" placeholder="Ex: Kevin De Bruyne" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                            </div>
+                            <div class="dual-inputs" style="display: flex; gap: 10px; margin-bottom: 12px;">
+                                <div class="input-box" style="flex: 1;">
+                                    <label>Posição</label>
+                                    <select id="newPlayerPos" style="width: 100%; padding: 10px; border-radius: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                                        <option value="ATA">ATA (Atacante)</option>
+                                        <option value="MEI">MEI (Meio-Campista)</option>
+                                        <option value="ZAG">ZAG (Zagueiro)</option>
+                                        <option value="GOL">GOL (Goleiro)</option>
+                                    </select>
+                                </div>
+                                <div class="input-box" style="flex: 1;">
+                                    <label>Overall (1-99)</label>
+                                    <input type="number" id="newPlayerOverall" value="84" min="1" max="99" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                                </div>
+                            </div>
+                            <div class="dual-inputs" style="display: flex; gap: 10px;">
+                                <div class="input-box" style="flex: 1;">
+                                    <label>Idade</label>
+                                    <input type="number" id="newPlayerAge" value="24" min="15" max="45" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                                </div>
+                                <div class="input-box" style="flex: 1;">
+                                    <label>Valor de Mercado (€)</label>
+                                    <input type="number" id="newPlayerVal" value="45000000" step="1000000" required style="width: 100%; padding: 10px; border-radius: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); color: #fff;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="action-btn-gold" style="width: 100%;">Concluir Contratação</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ABA 3: GERENCIAR -->
+            <section id="management-tab" class="tab-content">
+                <div class="management-grid-3">
+                    
+                    <div class="glass-panel">
+                        <h3 id="formTitleText"><i class="fa-solid fa-shield-plus"></i> Fundar / Cadastrar Clube</h3>
+                        <form id="addTeamForm">
+                            <input type="hidden" id="editTeamId" value="">
+                            <div class="input-box">
+                                <label>Nome Oficial do Clube</label>
+                                <input type="text" id="newTeamName" placeholder="Ex: Inter de Milão" required>
+                            </div>
+                            <div class="input-box">
+                                <label>País / Região / URL do Brasão</label>
+                                <input type="text" id="newTeamCountry" placeholder="Ex: Itália" required>
+                            </div>
+                            <div class="dual-inputs">
+                                <div class="input-box">
+                                    <label>Ataque (1-99)</label>
+                                    <div class="custom-spinner-box"><input type="number" id="newTeamAttack" value="85" min="1" max="99" required></div>
+                                </div>
+                                <div class="input-box">
+                                    <label>Defesa (1-99)</label>
+                                    <div class="custom-spinner-box"><input type="number" id="newTeamDefense" value="84" min="1" max="99" required></div>
+                                </div>
+                            </div>
+                            <div class="form-btn-group">
+                                <button type="submit" class="action-btn-gold" id="saveTeamSubmitBtn">Registrar Clube</button>
+                                <button type="button" id="cancelEditBtn" class="action-btn-gray hidden">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="glass-panel">
+                        <h3><i class="fa-solid fa-file-import"></i> Importar Elenco (JSON, CSV, TXT)</h3>
+                        <p class="sub-info">Processamento instantâneo com atualização automática na tela.</p>
+                        <div class="pitch-dropzone" id="dropzoneBox">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span id="dropzoneText">Arraste o arquivo ou clique para selecionar</span>
+                            <input type="file" id="importFile" accept=".json,.csv,.txt">
+                        </div>
+                        <button id="importBtn" class="action-btn-blue">Processar e Importar Arquivo</button>
+                    </div>
+
+                    <div class="glass-panel">
+                        <h3><i class="fa-solid fa-sliders"></i> Gerenciar Clubes Cadastrados</h3>
+                        <p class="sub-info">Edite os atributos ou remova equipes.</p>
+                        <div class="manage-teams-list" id="manageTeamsList"></div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- MENU TÁTICO RETRÁTIL -->
+        <div class="tactical-dock-container" id="tacticalDock">
+            <button class="dock-toggle-ball" id="dockToggleBtn" title="Menu Tático">
+                <i class="fa-solid fa-futbol spin-icon"></i>
+                <span class="dock-label">MENU TÁTICO</span>
+            </button>
+            <nav class="dock-menu-items" id="dockMenu">
+                <button class="dock-item active" data-tab="simulator-tab">
+                    <i class="fa-solid fa-stadium"></i> <span>Estádio / Jogo</span>
+                </button>
+                <button class="dock-item" data-tab="squads-tab">
+                    <i class="fa-solid fa-users-viewfinder"></i> <span>Elencos & Mercado</span>
+                </button>
+                <button class="dock-item" data-tab="management-tab">
+                    <i class="fa-solid fa-clipboard-list"></i> <span>Gerenciar / Importar</span>
+                </button>
+            </nav>
+        </div>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
